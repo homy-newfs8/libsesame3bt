@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.50.0] 2026-08-23
+- Major change
+	- Update libsesame3bt-core version to 0.50.0
+	- Remove `state_t::connect_failed`. If the connection fails, the state will transition to `idle`.
+	- Remove `get_setting()`. Use `set_setting_callback()` instead.
+	- The state changes to `state_t::active` as soon as authentication is complete. Previously, the state change was deferred until both the status and settings were received.
+	- Properly handle disconnection.
+		- Add `state_t::disconnecting`. This state will be used when `disconnect()` is called. BLE library cleanup will be performed in this state. Please wait until the state changes to "idle" before the next connection.
+
+## [0.34.0] 2026-08-15
+- Bump libsesame3bt-core version to v0.19.0
+
+## [0.33.3] 2026-08-08
+- Bump libsesame3bt-core version to v0.18.3 (Bot2/3, Bike2 fix)
+
 ## [0.33.2] 2026-07-23
 - Bump libsesame3bt-core version to v0.18.2 (sesame_bot_3 support)
 
@@ -8,8 +23,8 @@
 
 ## [0.33.0] 2026-05-31
 - API Changes
-  - Add `scaled_voltage2` and `extra` to `History` (Client).
-  - Change return type of `request_status()` to `bool` (was `void`)
+	- Add `scaled_voltage2` and `extra` to `History` (Client).
+	- Change return type of `request_status()` to `bool` (was `void`)
 	- Add symbols to `model_t`: `open_sensor_2`, `sesame_touch_2`, `sesame_touch_2_pro`, `sesame_face_2`, `sesame_face_2_pro`, `sesame_face_2_ai`, `sesame_face_2_pro_ai`, `sesame_bot_3`
 
 ## [0.32.0] 2026-04-11
@@ -71,12 +86,12 @@ When using with SESAME5 or later, specify `""` for the pk_str parameter instead.
 
 ## [0.24.1] 2025-05-10
 - Disable automatic exchangeMTU on connect (Caused connection instability on vanilla ESP32).
-  (Later version of this library may handle MTU exchange properly.)
+	(Later version of this library may handle MTU exchange properly.)
 
 ## [0.24.0] 2025-04-05
 ### Important changes
 - `disconnect()` is no longer called automatically (from a callback) when disconnected by a peer, because it was also calling NimBLE::disconnected() from the callback, which made it unstable.
-  - After you detect a disconnection, call `disconnect()` from outside the callback. You can detect the disconnection by checking the `get_state()` value.
+	- After you detect a disconnection, call `disconnect()` from outside the callback. You can detect the disconnection by checking the `get_state()` value.
 
 ### Feature added
 - Added the function `connect_async()` and `start_authenticate()` to connect asynchronously.
@@ -118,7 +133,7 @@ When using with SESAME5 or later, specify `""` for the pk_str parameter instead.
 ### Breaking changes
 
 - Dependent library NimBLE-Arduino version bumped to 2.x (under development).
-  To use stable version of NimBLE-Arduino (1.14.x), keep using 0.18.0.
+	To use stable version of NimBLE-Arduino (1.14.x), keep using 0.18.0.
 - The resolution of the scan_duration parameter of `SesameScanner::scan()` and `scan_async()` has been changed to millseconds (aligned to NimBLE-Aruduino API).
 
 ## [0.18.0] 2024-09-14
