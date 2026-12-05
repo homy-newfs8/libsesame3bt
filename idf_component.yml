@@ -1,4 +1,4 @@
-version: "0.33.2"
+version: "0.50.0"
 dependencies:
   "h2zero/esp-nimble-cpp":
     version: "2.5.0"
