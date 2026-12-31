@@ -4,13 +4,13 @@ ESP32 library to control SESAME 5 / SESAME 5 PRO / SESAME Bot 2 / SESAME 4 / SES
 This library is integration of [libsesame3bt-core](https://github.com/homy-newfs8/libsesame3bt-core) with [arduino-esp32](https://github.com/espressif/arduino-esp32), [NimBLE-Arduino](https://github.com/h2zero/NimBLE-Arduino).
 
 # Usage
-platformio.ini for Arduino Framework 3.x.
+platformio.ini for Arduino Framework 3.x/4.x (pioarduino).
 ```ini
 [env]
 platform = https://github.com/pioarduino/platform-espressif32/releases/download/stable/platform-espressif32.zip
 framework = arduino
-lib_deps = https://github.com/homy-newfs8/libsesame3bt#v0.50.0
-build_flags = -DCONFIG_MBEDTLS_CMAC_C -DUSE_FRAMEWORK_MBEDTLS_CMAC
+lib_deps = https://github.com/homy-newfs8/libsesame3bt#v0.60.0
+build_flags = -DCONFIG_MBEDTLS_CMAC_C
 ````
 
 If your are using Arduino Framework 2.x, see [platformio.ini](platformio.ini) for usage.
