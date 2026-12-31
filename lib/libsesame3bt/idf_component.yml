@@ -4,6 +4,7 @@ dependencies:
     version: "~2.6.1"
     require: public
   "libsesame3bt-core":
-    version: idftest
+    version: "v0.60.0"
+    path: "lib/libsesame3bt-core"
     require: public
     git: https://github.com/homy-newfs8/libsesame3bt-core.git
