@@ -1,6 +1,6 @@
 {
 	"name": "libsesame3bt",
-	"version": "0.60.0-dev",
+	"version": "0.60.0",
 	"description": "Bluetooth LE access library for CANDY HOUSE SESAME 5 / SESAME 5 PRO / SESAME 3 / SESAME 4 / SESAME bot / SESAME bike (SESAME Cycle)",
 	"license": "MIT",
 	"frameworks": [
@@ -9,11 +9,11 @@
 	],
 	"platforms": "espressif32",
 	"build": {
-		"srcDir": "lib/libsesame3bt"
+		"srcDir": "lib/libsesame3bt/src"
 	},
 	"export": {
 		"include": [
-			"lib/libsesame3bt",
+			"lib/libsesame3bt/src",
 			"example",
 			"README.md",
 			"README.ja.md",
